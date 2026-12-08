@@ -24,4 +24,9 @@ public class ProductController {
     public Product createProduct(@RequestBody Product product) {
         return productService.saveProduct(product);
     }
+
+    @GetMapping("/sorted")
+    public List<Product> getSortedProducts(@RequestParam String by) {
+        return productService.getSortedProducts(by);
+    }
 }
